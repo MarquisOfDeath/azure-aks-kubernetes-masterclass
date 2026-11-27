@@ -2,13 +2,16 @@ apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
   name: managed-premium-retain-sc
-provisioner: kubernetes.io/azure-disk
-reclaimPolicy: Retain  # Default is Delete, recommended is retain
-volumeBindingMode: WaitForFirstConsumer # Default is Immediate, recommended is WaitForFirstConsumer
-allowVolumeExpansion: true  
+  annotations:
+    storageclass.kubernetes.io/is-default-class: "false"
+provisioner: disk.csi.azure.com
+allowVolumeExpansion: true
+reclaimPolicy: Retain
+volumeBindingMode: WaitForFirstConsumer
 parameters:
-  storageaccounttype: Premium_LRS # or we can use Standard_LRS
-  kind: Managed # Default is shared, recommended is Managed
+  skuName: StandardSSD_LRS
+  kind: Managed
+  fsType: ext4
 
 # Additional Reference
 # https://kubernetes.io/docs/concepts/storage/storage-classes/#azure-disk
