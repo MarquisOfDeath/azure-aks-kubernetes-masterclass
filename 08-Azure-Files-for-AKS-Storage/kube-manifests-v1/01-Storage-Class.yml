@@ -1,8 +1,14 @@
-kind: StorageClass
 apiVersion: storage.k8s.io/v1
+kind: StorageClass
+
 metadata:
   name: my-azurefile-sc
-provisioner: kubernetes.io/azure-file
+
+provisioner: file.csi.azure.com
+
+parameters:
+  skuName: Standard_LRS
+
 mountOptions:
   - dir_mode=0777
   - file_mode=0777
@@ -10,5 +16,7 @@ mountOptions:
   - gid=0
   - mfsymlinks
   - cache=strict
-parameters:
-  skuName: Standard_LRS
+
+allowVolumeExpansion: true
+reclaimPolicy: Delete
+volumeBindingMode: Immediate
